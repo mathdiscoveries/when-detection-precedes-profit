@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "The cost threshold separating detection from profit in a hidden binary market",
+  "title": "When detection precedes profit",
   "description": "Fix θ in (0, 1) and c in [0, θ). A record has m independent fair signs, then n ticks. A tick is an independent sign of mean θ times the entry of a hidden table for the m signs before it. It has independent fair entries, one for each of N = 2^m words. Let m → ∞ and n = n(m). Some tests separate this law from fair signs, both error probabilities tending to 0, if and only if n/√N → ∞. A trader takes positions in [-1, 1] from the signs before the tick and independent randomness, at cost c per unit. Let k ≥ 1 be least with θ tanh(k artanh θ) > c, and s = N^(1-1/(k+1)). The best expected net profit tends to 0 if and only if n/s → 0. Some sequence n(m) has detection and vanishing best expected profit together if and only if c ≥ θ². Lean proves all 7 compared statements without an external hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
