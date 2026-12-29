@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "strict_crossing",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "critical": {
+      "auxiliary": false,
+      "key": "critical",
+      "note": "Expected total gain at unit limiting load",
+      "ratio": "5/216",
+      "raw": "5/216",
+      "tex": "5/216",
+      "word": null
+    }
+  }
+}
