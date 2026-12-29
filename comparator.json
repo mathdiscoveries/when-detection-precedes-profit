@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DetectionPrecedesProfit.model_spec",
+    "DetectionPrecedesProfit.constants_spec",
+    "DetectionPrecedesProfit.predictable_gain",
+    "DetectionPrecedesProfit.optimal_rule",
+    "DetectionPrecedesProfit.uniform_trades_and_value",
+    "DetectionPrecedesProfit.detectable_but_untradable",
+    "DetectionPrecedesProfit.hidden_chain_limits"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

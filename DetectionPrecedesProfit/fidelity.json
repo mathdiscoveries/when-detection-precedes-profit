@@ -1,0 +1,839 @@
+{
+  "schema_version": 2,
+  "target": "DetectionPrecedesProfit",
+  "discipline": "stat-ml",
+  "sources_sha256": "f3304afae5db126433f4d5d657597088ae341ad6432c26a9b6f642b500139bcb",
+  "scope": {
+    "axiom_reports": 709,
+    "specification_definitions": 43,
+    "compared_theorems": 7,
+    "supporting": 702,
+    "note": "Verify.lean names 709 theorems, including the seven compared results and 702 supporting results and checks. The comparator also checks 43 definitions. The packet presents 38 project definitions for individual grading. The larger trusted definition surface has 169 entries. Helpers such as stepEquiv, swapOn and expo have no separate #print axioms query."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "informal_statement": "The first m are independent fair signs. […] Under P_0 all signs are independent and fair. Under P_θ, draw a table (H_w) of independent fair signs and independent identically distributed signs E_t of mean θ, with the two families and the initial string mutually independent. Set X_t = H_{W_t} E_t. The table and noises are hidden. Probabilities on observations average over them.",
+      "lean_theorem": "DetectionPrecedesProfit.model_spec",
+      "lean_statement_sha256": "009ed80fe9571e37a6e877dbfc42e3ad8f2ff90c981d246d976c70156a9a3cf1",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.model_spec_nonvacuous",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "For each fixed table, every initial word and complete noise vector have the stated product mass, independent of the table. Each sign is its own inverse. The uniform mean over all sign assignments implements independent fair rows. The fair weight factors over all m+n coordinates, and both observation laws are nonnegative and normalized."
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "informal_statement": "Let 0 < θ < 1 and c < θ, and put g_j = θ tanh(j artanh θ). The least j ≥ 1 with g_j > c exists, and it is k. Moreover g_1 = θ², g_j = θ((1+θ)^j - (1-θ)^j)/((1+θ)^j + (1-θ)^j) for all j ≥ 0, and the numbers M_r satisfy their recursion, with M_0 = M_1 = 1 and positive denominators for r ≥ 2.",
+      "lean_theorem": "DetectionPrecedesProfit.constants_spec",
+      "lean_statement_sha256": "7a4acd7207348a0c0c32820c0fbcc0cf9c2ce82049fc2f4308e6cb1aea54a069",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.constants_spec_nonvacuous",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The definitions give g, b and a, with p written as threshold θ c + 1. IsLeast supplies both eligibility and minimality for the strict comparison even when c is negative. The theorem gives g₁ = θ², the power formula, both base values and the full sum over 1 ≤ j < r with positive denominator for r ≥ 2."
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "informal_statement": "There exist tests of the two observation laws with both error probabilities tending to zero if and only if n/√N → ∞. [Theorem context: Let 0 < θ < 1 and 0 ≤ c < θ, and let n = n(m) be any sequence of record lengths, with m → ∞. (1) Some tests of P_0 against P_θ have both error probabilities tending to 0 if and only if n/√N → ∞, and then there are such tests without randomization. (2) If n/√N → 0, the total variation distance between P_0 and P_θ tends to 0. (3) V_{m,n} → 0 if and only if n/s → 0. (4) If λ → κ with 0 < κ < ∞, then V_{m,n} → κ(g_k - c)B. (5) If n/s → ∞, then V_{m,n} → ∞ and the net profit of f* tends to +∞ in P_θ-probability. (6) Detection and V_{m,n} → 0 hold together if and only if n/√N → ∞ and n/s → 0. (7) Some sequence has detection and V_{m,n} → 0 together if and only if c ≥ θ², and the same holds for sequences of positive lengths.]",
+      "lean_theorem": "DetectionPrecedesProfit.detectable_but_untradable",
+      "lean_statement_sha256": "ea5dad25421d63d22f0bffeb4026134adc5d2b05086ca262f314196710f2fcf8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.detectable_but_untradable_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Part 1 equates existence of a sequence of [0,1]-valued tests with both errors vanishing to divergence of the stated ratio. It also supplies deterministic rejection sets in that regime."
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "informal_statement": "If n/√N → 0, then sup_A |P_0(A) - P_θ(A)| → 0. [Theorem context: Let 0 < θ < 1 and 0 ≤ c < θ, and let n = n(m) be any sequence of record lengths, with m → ∞. (1) Some tests of P_0 against P_θ have both error probabilities tending to 0 if and only if n/√N → ∞, and then there are such tests without randomization. (2) If n/√N → 0, the total variation distance between P_0 and P_θ tends to 0. (3) V_{m,n} → 0 if and only if n/s → 0. (4) If λ → κ with 0 < κ < ∞, then V_{m,n} → κ(g_k - c)B. (5) If n/s → ∞, then V_{m,n} → ∞ and the net profit of f* tends to +∞ in P_θ-probability. (6) Detection and V_{m,n} → 0 hold together if and only if n/√N → ∞ and n/s → 0. (7) Some sequence has detection and V_{m,n} → 0 together if and only if c ≥ θ², and the same holds for sequences of positive lengths.]",
+      "lean_theorem": "DetectionPrecedesProfit.detectable_but_untradable",
+      "lean_statement_sha256": "ea5dad25421d63d22f0bffeb4026134adc5d2b05086ca262f314196710f2fcf8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.detectable_but_untradable_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Part 2 gives convergence to zero of tvDist under this small-length hypothesis. Its supremum ranges over every event on the entire record, including the initial word."
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "informal_statement": "The strategy f* attains the supremum for every m,n.",
+      "lean_theorem": "DetectionPrecedesProfit.optimal_rule",
+      "lean_statement_sha256": "96f8299e5f5b792336db26f0aa01146b6cbf0ede78671c999845e1c595dda38e",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.optimal_rule_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The rule ignoring a Unit seed is admissible and has mean net profit equal to optValue for every m,n. The last conjunct bounds every admissible randomized payoff in any seed universe by that same mean."
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "informal_statement": "Uniformly for 1 ≤ n ≤ ms, E_θ T_n = Bλ + o(1). [Theorem context: Let 0 < θ < 1 and 0 ≤ c < θ. As m → ∞, the expected number of trades of f* under P_θ is Bλ + o(1) and V_{m,n} is (g_k - c)Bλ + o(1), both uniformly over all n ≤ m s. If n(m) ≤ m s for all large m and λ → ∞, then the number of trades divided by λ tends to B, and the net profit of f* divided by λ tends to (g_k - c)B, both in P_θ-probability.]",
+      "lean_theorem": "DetectionPrecedesProfit.uniform_trades_and_value",
+      "lean_statement_sha256": "f61923684a7039fd01412d95f62d0a8060c2603c23a887d712a873c325c87eb4",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.uniform_trades_and_value_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Part 1 places the eventual bound on m before the quantifier over n. Every n up to and including m s, even zero, shares the absolute error bound for the hidden-law mean of the trade count."
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "informal_statement": "V_{m,n} = (g_k - c)Bλ + o(1). [Theorem context: Let 0 < θ < 1 and 0 ≤ c < θ. As m → ∞, the expected number of trades of f* under P_θ is Bλ + o(1) and V_{m,n} is (g_k - c)Bλ + o(1), both uniformly over all n ≤ m s. If n(m) ≤ m s for all large m and λ → ∞, then the number of trades divided by λ tends to B, and the net profit of f* divided by λ tends to (g_k - c)B, both in P_θ-probability.]",
+      "lean_theorem": "DetectionPrecedesProfit.uniform_trades_and_value",
+      "lean_statement_sha256": "f61923684a7039fd01412d95f62d0a8060c2603c23a887d712a873c325c87eb4",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.uniform_trades_and_value_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Part 2 has the same uniform absolute error as C6, with leading term (edge θ (threshold θ c) − c) times limitConst times load. The two eventual bounds can be imposed together."
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "informal_statement": "Within this range, if λ → ∞, then T_n/λ → B and G_n(f*)/λ → (g_k - c)B in P_θ-probability. [Theorem context: Let 0 < θ < 1 and 0 ≤ c < θ. As m → ∞, the expected number of trades of f* under P_θ is Bλ + o(1) and V_{m,n} is (g_k - c)Bλ + o(1), both uniformly over all n ≤ m s. If n(m) ≤ m s for all large m and λ → ∞, then the number of trades divided by λ tends to B, and the net profit of f* divided by λ tends to (g_k - c)B, both in P_θ-probability.]",
+      "lean_theorem": "DetectionPrecedesProfit.uniform_trades_and_value",
+      "lean_statement_sha256": "f61923684a7039fd01412d95f62d0a8060c2603c23a887d712a873c325c87eb4",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.uniform_trades_and_value_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Part 3 accepts any sequence eventually within the cap with load tending to infinity. For every positive tolerance it sends both mixture probabilities of absolute deviations at least that large to zero, including the one for realized net profit."
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "informal_statement": "In particular, V_{m,n} → 0 if n/s → 0. [Theorem context: Let 0 < θ < 1 and 0 ≤ c < θ, and let n = n(m) be any sequence of record lengths, with m → ∞. (1) Some tests of P_0 against P_θ have both error probabilities tending to 0 if and only if n/√N → ∞, and then there are such tests without randomization. (2) If n/√N → 0, the total variation distance between P_0 and P_θ tends to 0. (3) V_{m,n} → 0 if and only if n/s → 0. (4) If λ → κ with 0 < κ < ∞, then V_{m,n} → κ(g_k - c)B. (5) If n/s → ∞, then V_{m,n} → ∞ and the net profit of f* tends to +∞ in P_θ-probability. (6) Detection and V_{m,n} → 0 hold together if and only if n/√N → ∞ and n/s → 0. (7) Some sequence has detection and V_{m,n} → 0 together if and only if c ≥ θ², and the same holds for sequences of positive lengths.]",
+      "lean_theorem": "DetectionPrecedesProfit.detectable_but_untradable",
+      "lean_statement_sha256": "ea5dad25421d63d22f0bffeb4026134adc5d2b05086ca262f314196710f2fcf8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.detectable_but_untradable_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The reverse implication of the equivalence in part 3 yields vanishing optimal value whenever n/s tends to zero. Lean also gives necessity for arbitrary sequences."
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
+      "informal_statement": "and V_{m,n} → κ(g_k - c)B if λ → κ ∈ (0,∞). [Theorem context: Let 0 < θ < 1 and 0 ≤ c < θ, and let n = n(m) be any sequence of record lengths, with m → ∞. (1) Some tests of P_0 against P_θ have both error probabilities tending to 0 if and only if n/√N → ∞, and then there are such tests without randomization. (2) If n/√N → 0, the total variation distance between P_0 and P_θ tends to 0. (3) V_{m,n} → 0 if and only if n/s → 0. (4) If λ → κ with 0 < κ < ∞, then V_{m,n} → κ(g_k - c)B. (5) If n/s → ∞, then V_{m,n} → ∞ and the net profit of f* tends to +∞ in P_θ-probability. (6) Detection and V_{m,n} → 0 hold together if and only if n/√N → ∞ and n/s → 0. (7) Some sequence has detection and V_{m,n} → 0 together if and only if c ≥ θ², and the same holds for sequences of positive lengths.]",
+      "lean_theorem": "DetectionPrecedesProfit.detectable_but_untradable",
+      "lean_statement_sha256": "ea5dad25421d63d22f0bffeb4026134adc5d2b05086ca262f314196710f2fcf8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.detectable_but_untradable_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Part 4 quantifies over each positive real κ and every horizon sequence with load tending to κ. It gives exactly κ times the excess edge times B, without a separate horizon cap."
+    },
+    {
+      "id": "C11",
+      "claim_id": "C11",
+      "informal_statement": "For every sequence with n/s → ∞, V_{m,n} → ∞ and G_n(f*) → +∞ in P_θ-probability. [Theorem context: Let 0 < θ < 1 and 0 ≤ c < θ, and let n = n(m) be any sequence of record lengths, with m → ∞. (1) Some tests of P_0 against P_θ have both error probabilities tending to 0 if and only if n/√N → ∞, and then there are such tests without randomization. (2) If n/√N → 0, the total variation distance between P_0 and P_θ tends to 0. (3) V_{m,n} → 0 if and only if n/s → 0. (4) If λ → κ with 0 < κ < ∞, then V_{m,n} → κ(g_k - c)B. (5) If n/s → ∞, then V_{m,n} → ∞ and the net profit of f* tends to +∞ in P_θ-probability. (6) Detection and V_{m,n} → 0 hold together if and only if n/√N → ∞ and n/s → 0. (7) Some sequence has detection and V_{m,n} → 0 together if and only if c ≥ θ², and the same holds for sequences of positive lengths.]",
+      "lean_theorem": "DetectionPrecedesProfit.detectable_but_untradable",
+      "lean_statement_sha256": "ea5dad25421d63d22f0bffeb4026134adc5d2b05086ca262f314196710f2fcf8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.detectable_but_untradable_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Part 5 has no upper cutoff on n. It gives divergence of the supremal mean and, for each real A, vanishing hidden probability of realized optimal-rule net profit at most A."
+    },
+    {
+      "id": "C12",
+      "claim_id": "C12",
+      "informal_statement": "Consistent testing and V_{m,n} → 0 hold together exactly along sequences with n/√N → ∞ and n/s → 0. [Theorem context: Let 0 < θ < 1 and 0 ≤ c < θ, and let n = n(m) be any sequence of record lengths, with m → ∞. (1) Some tests of P_0 against P_θ have both error probabilities tending to 0 if and only if n/√N → ∞, and then there are such tests without randomization. (2) If n/√N → 0, the total variation distance between P_0 and P_θ tends to 0. (3) V_{m,n} → 0 if and only if n/s → 0. (4) If λ → κ with 0 < κ < ∞, then V_{m,n} → κ(g_k - c)B. (5) If n/s → ∞, then V_{m,n} → ∞ and the net profit of f* tends to +∞ in P_θ-probability. (6) Detection and V_{m,n} → 0 hold together if and only if n/√N → ∞ and n/s → 0. (7) Some sequence has detection and V_{m,n} → 0 together if and only if c ≥ θ², and the same holds for sequences of positive lengths.]",
+      "lean_theorem": "DetectionPrecedesProfit.detectable_but_untradable",
+      "lean_statement_sha256": "ea5dad25421d63d22f0bffeb4026134adc5d2b05086ca262f314196710f2fcf8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.detectable_but_untradable_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Part 6 uses one and the same n in the testing and value conditions and proves their conjunction equivalent to both stated scale limits."
+    },
+    {
+      "id": "C13",
+      "claim_id": "C13",
+      "informal_statement": "Such sequences exist exactly for c ≥ θ². [Theorem context: Let 0 < θ < 1 and 0 ≤ c < θ, and let n = n(m) be any sequence of record lengths, with m → ∞. (1) Some tests of P_0 against P_θ have both error probabilities tending to 0 if and only if n/√N → ∞, and then there are such tests without randomization. (2) If n/√N → 0, the total variation distance between P_0 and P_θ tends to 0. (3) V_{m,n} → 0 if and only if n/s → 0. (4) If λ → κ with 0 < κ < ∞, then V_{m,n} → κ(g_k - c)B. (5) If n/s → ∞, then V_{m,n} → ∞ and the net profit of f* tends to +∞ in P_θ-probability. (6) Detection and V_{m,n} → 0 hold together if and only if n/√N → ∞ and n/s → 0. (7) Some sequence has detection and V_{m,n} → 0 together if and only if c ≥ θ², and the same holds for sequences of positive lengths.]",
+      "lean_theorem": "DetectionPrecedesProfit.detectable_but_untradable",
+      "lean_statement_sha256": "ea5dad25421d63d22f0bffeb4026134adc5d2b05086ca262f314196710f2fcf8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.detectable_but_untradable_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Part 7 proves the existence equivalence both for general natural horizons and for horizons positive at every index. Part 6 identifies those sequences. Equality of cost and θ² is included."
+    },
+    {
+      "id": "C14",
+      "claim_id": "C14",
+      "informal_statement": "There is a finite constant C = C(θ) such that for every fixed positive integer r, N^{r-1} E_H sum_y sup_{x, t ≥ Cm} |K^t(x,y) - μ(y)|^r → 0. [Theorem context: Let 0 < θ < 1. Let K be the transition matrix of the words for a uniform table H, and let μ be the law of the word after ⌊m/8⌋ steps from a uniform word. As m → ∞: there is one constant C, which may depend on θ, such that for every integer r ≥ 1 the mean over H of N^(r-1) Σ_y sup |K^t(x,y) - μ(y)|^r tends to 0, where the supremum is over all words x and all integers t ≥ Cm. For every integer r ≥ 1, N^(r-1) Σ_y μ(y)^r tends to M_r in mean square over H.]",
+      "lean_theorem": "DetectionPrecedesProfit.hidden_chain_limits",
+      "lean_statement_sha256": "d21d0bcd4a91cfd18bb5322792beb1f8748086d6145839aac30af9c875243ef3",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.hidden_chain_limits_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The first conjunct chooses one real C before r. Each destination has its own supremum of powered errors over all starting words and all natural times at least C m. The proof chooses a positive integer C cast to a real. The sum, uniform table average and factor N^(r−1) are in the claimed order."
+    },
+    {
+      "id": "C15",
+      "claim_id": "C15",
+      "informal_statement": "N^{r-1} sum_y μ(y)^r → M_r in L²(H). [Theorem context: Let 0 < θ < 1. Let K be the transition matrix of the words for a uniform table H, and let μ be the law of the word after ⌊m/8⌋ steps from a uniform word. As m → ∞: there is one constant C, which may depend on θ, such that for every integer r ≥ 1 the mean over H of N^(r-1) Σ_y sup |K^t(x,y) - μ(y)|^r tends to 0, where the supremum is over all words x and all integers t ≥ Cm. For every integer r ≥ 1, N^(r-1) Σ_y μ(y)^r tends to M_r in mean square over H.]",
+      "lean_theorem": "DetectionPrecedesProfit.hidden_chain_limits",
+      "lean_statement_sha256": "d21d0bcd4a91cfd18bb5322792beb1f8748086d6145839aac30af9c875243ef3",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.hidden_chain_limits_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "For each r ≥ 1, part 2 subtracts Mᵣ from the scaled short-law power sum, squares that difference and then averages over H. The short time is floor(m/8), and the average is over H alone."
+    },
+    {
+      "id": "C16",
+      "claim_id": "C16",
+      "informal_statement": "There is a range of record lengths where detection is reliable while the best expected net profit tends to zero. This range exists exactly when the unit cost is at least the squared bias strength. The theorem also gives the exact limiting expected profit at the critical record length. [Theorem context: Let 0 < θ < 1 and 0 ≤ c < θ, and let n = n(m) be any sequence of record lengths, with m → ∞. (1) Some tests of P_0 against P_θ have both error probabilities tending to 0 if and only if n/√N → ∞, and then there are such tests without randomization. (2) If n/√N → 0, the total variation distance between P_0 and P_θ tends to 0. (3) V_{m,n} → 0 if and only if n/s → 0. (4) If λ → κ with 0 < κ < ∞, then V_{m,n} → κ(g_k - c)B. (5) If n/s → ∞, then V_{m,n} → ∞ and the net profit of f* tends to +∞ in P_θ-probability. (6) Detection and V_{m,n} → 0 hold together if and only if n/√N → ∞ and n/s → 0. (7) Some sequence has detection and V_{m,n} → 0 together if and only if c ≥ θ², and the same holds for sequences of positive lengths.]",
+      "lean_theorem": "DetectionPrecedesProfit.detectable_but_untradable",
+      "lean_statement_sha256": "ea5dad25421d63d22f0bffeb4026134adc5d2b05086ca262f314196710f2fcf8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.detectable_but_untradable_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Parts 6 and 7 characterize the range by two simultaneous limits and establish its existence exactly at costs c ≥ θ². Part 4 gives the limiting optimal expectation for every finite positive critical load."
+    },
+    {
+      "id": "C17",
+      "claim_id": "C17",
+      "informal_statement": "\"the predictable gain on a second visit to the same price history\", which is `θ ^ 2`.",
+      "lean_theorem": "DetectionPrecedesProfit.predictable_gain",
+      "lean_statement_sha256": "e0bd4e66b450718ac74cdea9ceaf9f6426878dc9c1126134834aaf61afd38b6c",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.predictable_gain_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Each past cylinder has positive mixture probability. Its tick moment equals that probability times θ tanh(S_t artanh θ). Exactly one earlier matching context gives absolute conditional mean θ², the gross gain per unit in the predicted direction."
+    },
+    {
+      "id": "C18",
+      "claim_id": "C18",
+      "informal_statement": "\"a detectable but unprofitable range exists exactly when trading costs reach or exceed\" the number `θ ^ 2`, the gain of C17. [Theorem context: Let 0 < θ < 1 and 0 ≤ c < θ, and let n = n(m) be any sequence of record lengths, with m → ∞. (1) Some tests of P_0 against P_θ have both error probabilities tending to 0 if and only if n/√N → ∞, and then there are such tests without randomization. (2) If n/√N → 0, the total variation distance between P_0 and P_θ tends to 0. (3) V_{m,n} → 0 if and only if n/s → 0. (4) If λ → κ with 0 < κ < ∞, then V_{m,n} → κ(g_k - c)B. (5) If n/s → ∞, then V_{m,n} → ∞ and the net profit of f* tends to +∞ in P_θ-probability. (6) Detection and V_{m,n} → 0 hold together if and only if n/√N → ∞ and n/s → 0. (7) Some sequence has detection and V_{m,n} → 0 together if and only if c ≥ θ², and the same holds for sequences of positive lengths.]",
+      "lean_theorem": "DetectionPrecedesProfit.detectable_but_untradable",
+      "lean_statement_sha256": "ea5dad25421d63d22f0bffeb4026134adc5d2b05086ca262f314196710f2fcf8",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DetectionPrecedesProfit.Sanity.detectable_but_untradable_nonvacuous",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The final two equivalences in part 7 compare the cost directly with θ², including the tie. They characterize existence of consistent testing with vanishing optimal expected net profit. C17 separately identifies this number as the second-visit gain."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "DetectionPrecedesProfit.Sign",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, sign alphabet (Sign).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The type is the group of units of the integers, whose elements are −1 and +1."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.signVal",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, numerical sign values (signVal).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Coerces a sign first to its underlying integer and then to a real number."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.Word",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, length-m histories (Word).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A word assigns one sign to each index in Fin m, including the empty assignment when m = 0."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.Record",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, observation string (Record).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All functions from Fin (m + n) to signs are records. The index set includes the initial m places."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.Table",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, hidden table H (Table).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A table is any function assigning a sign to each length-m word. The type carries no distribution."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.start",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, initial string (start).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Restricts a record to the first m coordinates by embedding Fin m into Fin (m + n)."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.tick",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, scored observations Xₜ (tick).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At zero-based time t in Fin n, this selects the sign at coordinate m + t."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.context",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, formula for Wₜ (context).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Index i of the context reads coordinate t + i of the record, giving exactly the m places preceding coordinate m + t."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.AgreeBefore",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, information available to the strategy (AgreeBefore).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Two records agree at every coordinate strictly below m + t. Their other coordinates are unrestricted."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.mean",
+      "discipline": "stat-ml",
+      "canonical_reference": "Grinstead and Snell, Introduction to Probability, American Mathematical Society, §6.1 (expected value). See Model, expectation in V and Theorem, part 2 (mean).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sums P(x)F(x) over all records. The real weight function P has no normalization or sign premise."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.prob",
+      "discipline": "stat-ml",
+      "canonical_reference": "Grinstead and Snell, Introduction to Probability, American Mathematical Society, §1.2 (discrete probability distributions). See Theorem, part 1, event probabilities (prob).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Sums the indicator restriction of P to A over the record space. P may be any real weight function."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.fairProb",
+      "discipline": "stat-ml",
+      "canonical_reference": "Grinstead and Snell, Introduction to Probability, American Mathematical Society, §1.2 (discrete probability distributions). See Model, fair law P₀ (fairProb).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Gives each record the same weight (1/2)^(m+n), including the weight of the initial signs."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.tableProb",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, generation of Xₜ given H (tableProb).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Multiplies (1/2)^m by one factor (1 + θ signVal(H(context) · tick))/2 per time. The same H appears throughout the product. The formula accepts any real θ."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.tableMean",
+      "discipline": "stat-ml",
+      "canonical_reference": "Grinstead and Snell, Introduction to Probability, American Mathematical Society, §6.1 (expected value). See Companion theorem, expectation over H (tableMean).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Divides the sum of F over all tables by their cardinality cast to a real number. The sum includes every assignment of signs to words."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.hiddenProb",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, observation law Pθ (hiddenProb).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For each record x, this takes the uniform table mean of tableProb θ H x. It imposes no bound on θ."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.IsTest",
+      "discipline": "stat-ml",
+      "canonical_reference": "Lehmann and Romano, Testing Statistical Hypotheses, Springer, third edition, Chapter 3 (test functions). See Theorem, part 1 and proof §7, randomized testing (IsTest).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Requires 0 ≤ φ(x) ≤ 1 for each record x, including both endpoints."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.CanDetect",
+      "discipline": "stat-ml",
+      "canonical_reference": "van der Vaart, Asymptotic Statistics, Cambridge University Press, Chapter 10, Theorem 10.1 (consistent tests, specialized to a single alternative). See Theorem, part 1, two vanishing errors (CanDetect).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "One family of tests must make both the P-weighted mean of φ and the Q-weighted mean of 1 − φ tend to zero as m grows. The two weight families are inputs."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.tvDist",
+      "discipline": "stat-ml",
+      "canonical_reference": "Levin, Peres and Wilmer, Markov Chains and Mixing Times, American Mathematical Society, §4.1 (total variation distance). See Theorem, part 1, supremum over events (tvDist).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Takes the supremum over all record subsets of the absolute difference of their two event sums. Neither input is required to be normalized."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.IsStrategy",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, admissible positions and randomization (IsStrategy).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Requires seed measurability at each record and time, absolute position at most one pointwise, and equal positions on agreeing pasts for each fixed seed. No seed measure is part of this predicate."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.netProfit",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, formula for Gₙ (netProfit).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sums the position times the real tick minus c times the absolute position. The supplied position function and real c have no admissibility conditions here."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.expectedProfit",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, independent randomization in the expectation of Gₙ (expectedProfit).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Integrates the hidden-weighted mean of the seed-specific net profit against ρ. The measure, rule and real parameters have no extra premises here. The integral returns zero for a nonintegrable integrand."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.optValue",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, supremum defining V (optValue).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Takes the real supremum of expectedProfit over seed types in Type 0, their measurable structures, probability measures and rules satisfying IsStrategy. The parameters θ and c are unrestricted in the definition."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.edge",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, formula for gⱼ (edge).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Multiplies θ by the real hyperbolic tangent of the real cast of j times artanh θ. There is no bound on θ."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.threshold",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, minimum defining k (threshold).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Takes the natural infimum over indices j ≥ 1 with c strictly below edge θ j. The infimum is zero for an empty set."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.agreeProb",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, formula for bⱼ (agreeProb).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Adds the jth powers of 1 + θ and 1 − θ and divides by 2^j in the reals. At j = 0 the value is 2."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.halfAgree",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, formula for aⱼ (halfAgree).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Returns agreeProb θ j divided by two in the reals for any real θ and natural j."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.momentStep",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, recursion for Mᵣ, implemented with a depth index (momentStep).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At depth zero or order at most one the value is 1. Otherwise the binomial sum uses both previous-depth factors at j and r − j for 1 ≤ j < r, so natural subtraction is exact there. Division by 1 − 2 halfAgree θ r returns zero if that denominator vanishes."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.limitMoment",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, definition of Mᵣ (limitMoment).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Evaluates momentStep θ with both depth and order equal to the given natural number r."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.limitConst",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Theorem, opening formula for B (limitConst).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "With k equal to threshold θ c, this divides agreeProb θ k times limitMoment θ (k + 1) by the real cast of (k + 1) factorial."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.profitScale",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Theorem, opening formula for s (profitScale).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Raises 2^m to the real exponent 1 − 1/(k + 1), where k is threshold θ c cast to a real number."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.load",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Theorem, opening formula for λ (load).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "For k = threshold θ c the real quotient is n^(k+1)/(2^m)^k. A zero horizon gives zero."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.score",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, formula for Sₜ (score).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sums integer tick values over all indices i strictly before t whose contexts equal the current context. An empty sum gives zero."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.bestRule",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, formula for f* (bestRule).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Returns the sign of the integer score cast to a real when the absolute score reaches or exceeds the threshold. Otherwise it returns zero."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.tradeCount",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Model, formula for Tₙ (tradeCount).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Adds the absolute values of bestRule over Fin n, as a real sum with value zero when n = 0."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.shift",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Companion theorem, update of a word (shift).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "At each coordinate it takes the next sign of the input word if that coordinate exists, and the appended sign otherwise. The empty word stays empty."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.chain",
+      "discipline": "stat-ml",
+      "canonical_reference": "Levin, Peres and Wilmer, Markov Chains and Mixing Times, American Mathematical Society, Chapter 1 (finite Markov chains) for transition matrices. Defined by this work for the table-dependent entries. See Companion theorem, transition matrix K (chain).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The entry from w to a destination sums (1 + θ signVal(H(w) · z))/2 over all signs z producing that destination by shift. Both signs contribute when m = 0. The formula accepts arbitrary real θ."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.wordLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "Levin, Peres and Wilmer, Markov Chains and Mixing Times, American Mathematical Society, Chapter 1 (finite Markov chains). See Companion theorem, propagation of the uniform law u (wordLaw).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Left-multiplies the tth matrix power of chain θ H by the constant row with entry (1/2)^m. The time t is natural and θ is unrestricted."
+    },
+    {
+      "decl": "DetectionPrecedesProfit.shortLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. See Companion theorem, definition of μ (shortLaw).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Evaluates wordLaw θ H at the natural quotient m / 8. This rounds down and gives time zero when m < 8."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "DetectionPrecedesProfit.CanDetect",
+      "kind": "nat_truncating_sub",
+      "justification": "The rejection function has real values. Its complement 1 − φ is real subtraction and IsTest places it in [0,1]."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.agreeProb",
+      "kind": "division_operator",
+      "justification": "The denominator is 2^j in the reals. It never vanishes, and the formula gives 2 at j = 0."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.agreeProb",
+      "kind": "nat_truncating_sub",
+      "justification": "The base 1 − θ is real and is raised to a natural power. Only the exponent is a natural number."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.chain",
+      "kind": "division_operator",
+      "justification": "The contribution of each allowed appended sign is (1 + θ signVal(H(w) · z))/2 in ℝ. At m = 0 both contributions are added."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.constants_spec",
+      "kind": "division_operator",
+      "justification": "Both bases 1 ± θ are positive in this theorem, so their powers have positive sum. For every r ≥ 2 the theorem also proves positivity of 1 − 2aᵣ before giving the recursion."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.constants_spec",
+      "kind": "nat_truncating_sub",
+      "justification": "The power difference and denominator subtraction are real. In the natural indices r − j, membership in Ico 1 r forces j < r, so no term truncates."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.detectable_but_untradable",
+      "kind": "division_operator",
+      "justification": "All scale ratios use real casts. sqrt_scale_pos and profitScale_pos show that both denominators are positive at every natural m."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.detectable_but_untradable",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt receives (2 : ℝ)^m, which is strictly positive even at m = 0. Its value is the ordinary positive square root."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.detectable_but_untradable",
+      "kind": "nat_truncating_sub",
+      "justification": "The critical coefficient subtracts the real cost c from a real edge. The strict choice of threshold makes this difference positive in the theorem."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.expectedProfit",
+      "kind": "junk_value_api",
+      "justification": "The integral is totalized. For IsStrategy each fixed-record payoff is measurable in the seed and bounded in absolute value by n(1 + |c|). By model_spec the finite record mean inherits the bound, so it is integrable for any probability seed. The integral_undef branch in expectedProfit_le cannot alter these payoffs."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.fairProb",
+      "kind": "division_operator",
+      "justification": "The base is one half in ℝ. The power m+n counts all record coordinates and gives weight one for the empty record."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.halfAgree",
+      "kind": "division_operator",
+      "justification": "Real division by the constant 2 implements the factor 1/2 in aⱼ, including at order zero."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.hidden_chain_limits",
+      "kind": "junk_value_api",
+      "justification": "Sanity.late_error_bounded supplies a word and an eligible natural time for any real C and bounds every powered error by one. Absolute powers are nonnegative. Thus each destination supremum is over a nonempty bounded range."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.hidden_chain_limits",
+      "kind": "nat_truncating_sub",
+      "justification": "Both powers of N use the natural exponent r − 1 under 1 ≤ r. At r = 1 this is exactly zero. Entry and moment differences are real."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.limitConst",
+      "kind": "division_operator",
+      "justification": "The factorial of threshold θ c + 1 is positive, and casting that factorial to ℝ preserves positivity. The product in the numerator is divided in ℝ."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.load",
+      "kind": "division_operator",
+      "justification": "The quotient uses the real cast of n and a denominator (2^m)^k that never vanishes. Its value can be zero when n = 0."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.model_spec",
+      "kind": "division_operator",
+      "justification": "The first-word factor uses the real number 1/2 and every noise factor has denominator 2 in ℝ. These are the specified binary masses."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.momentStep",
+      "kind": "division_operator",
+      "justification": "Depth zero and orders zero and one return 1 without recursion. For r ≥ 2 in the parameter range 0 < θ < 1, agreeProb_lt_one makes 1 − 2aᵣ positive. The unrestricted formula gives zero for division by zero."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.momentStep",
+      "kind": "nat_truncating_sub",
+      "justification": "In each recursive call using natural subtraction, 1 ≤ j < r implies 1 ≤ r − j < r. The subtraction in the denominator is in ℝ."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.netProfit",
+      "kind": "nat_truncating_sub",
+      "justification": "Both revenue and the absolute-position charge are real. Subtracting the charge preserves negative profits, as in Sanity.netProfit_holds."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.optValue",
+      "kind": "junk_value_api",
+      "justification": "In optimal_rule a Dirac seed on Unit realizes the proposed mean. The seedwise bound extended by expectedProfit_le makes it an upper bound as well. IsGreatest.csSup_eq therefore evaluates a nonempty bounded supremum in the claimed domain."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.predictable_gain",
+      "kind": "junk_value_api",
+      "justification": "Earlier matches form a subset of Fin n. Its ncard is the actual cardinality because the set is finite. Sanity.predictable_gain_nonvacuous_second exhibits a singleton."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.profitScale",
+      "kind": "division_operator",
+      "justification": "The denominator is a natural threshold cast to ℝ plus one and is always positive. Real division retains the fractional exponent."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.profitScale",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in 1 − 1/(k+1) is real. The base 2^m is positive and the exponent is passed to real exponentiation."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.shortLaw",
+      "kind": "division_operator",
+      "justification": "The division is on natural numbers and implements exactly floor(m/8). Sanity.shortLaw_holds checks both sides of the first change at m = 8."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.tableMean",
+      "kind": "division_operator",
+      "justification": "card_table_pos proves that the real cast of the table cardinality is positive. A constant table exists at every m, including zero."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.tableProb",
+      "kind": "division_operator",
+      "justification": "Each division is by 2 in ℝ, for both the initial factor and the individual tick factors. A single table is fixed over the product."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.threshold",
+      "kind": "junk_value_api",
+      "justification": "For 0 < θ < 1 and c < θ, tendsto_edge gives a qualifying index at least one. threshold_isLeast proves membership and minimality, excluding the empty-set value zero."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.tvDist",
+      "kind": "junk_value_api",
+      "justification": "The power set of the finite record space is finite and includes the empty event. Its real image has a maximum, so the indexed supremum is meaningful."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.tvDist",
+      "kind": "nat_truncating_sub",
+      "justification": "The event sums have type ℝ. Their signed difference is formed before the absolute value, retaining deviations in both directions."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.uniform_trades_and_value",
+      "kind": "division_operator",
+      "justification": "The two ratios divide real quantities by load. The premise load → +∞ guarantees eventual positivity. Initial zero loads have totalized quotients and do not affect the limits. The uniform expectation statements contain no such division."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.uniform_trades_and_value",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtractions inside the four absolute deviations and in the excess edge are real. Errors of either sign contribute to the absolute error."
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.wordLaw",
+      "kind": "division_operator",
+      "justification": "The initial row assigns the real weight (1/2)^m to each of the 2^m words. The base division is exact, and the empty word gets unit weight at m = 0."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "shipped_source_files": 38
+}

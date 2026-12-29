@@ -1,0 +1,243 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The cost threshold separating detection from profit in a hidden binary market"
+  description: "Fix θ in (0, 1) and c in [0, θ). A record has m independent fair signs, then n ticks. A tick is an independent sign of mean θ times the entry of a hidden table for the m signs before it. It has independent fair entries, one for each of N = 2^m words. Let m → ∞ and n = n(m). Some tests separate this law from fair signs, both error probabilities tending to 0, if and only if n/√N → ∞. A trader takes positions in [-1, 1] from the signs before the tick and independent randomness, at cost c per unit. Let k ≥ 1 be least with θ tanh(k artanh θ) > c, and s = N^(1-1/(k+1)). The best expected net profit tends to 0 if and only if n/s → 0. Some sequence n(m) has detection and vanishing best expected profit together if and only if c ≥ θ². Lean proves all 7 compared statements without an external hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/when-detection-precedes-profit"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.PR", "math.ST", "q-fin.TR"]
+  msc2020: ["60J10", "62M02", "91G80"]
+
+sources:
+  - title: "The cost threshold separating detection from profit in a hidden binary market"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25761007"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25761007"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion page of this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/when-detection-precedes-profit."
+  - title: "Asymptotics for k-fold repeats in the birthday problem with unequal probabilities"
+    authors:
+      - "Michael Camarri"
+    id: "https://statistics.berkeley.edu/sites/default/files/tech-reports/524_0.pdf"
+    type: paper
+    location: "Berkeley Technical Report 524 (1998). Full text, Section 2, Theorems 2 and 4 and Corollary 5, and Section 3.1, Lemma 10"
+    relationship: background
+    author_endorsement: n/a
+    note: "Camarri studies the power-sum scale for independent draws and separates repeat orders under an atomless limit. The hidden binary market paper treats overlapping words along one trajectory and requires agreement of the first p − 1 ticks at the cost-selected order p."
+  - title: "An introduction to Mandelbrot cascades"
+    authors:
+      - "Yanick Heurteaux"
+    id: "https://arxiv.org/abs/1408.6944"
+    type: paper
+    location: "Full text, equations (6) and (7) and Theorem 3"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Section 2 of the written proof adapts Heurteaux’s recursion for total mass at finite depth (equation (6)) to the binary tree of predecessors of a regular word. For a word of length m ≥ 1 regular at depth d ≤ m, tm_treeZ_pow identifies its tree moments with those given by the recursion. For fixed 0 < θ < 1 and each positive integer r, small_treeMoment proves that the moment of order r converges to M_r as the depth grows. This step in the proof of hidden_chain_limits does not assume the general moment criterion of Theorem 3."
+  - title: "Market efficiency in the age of big data"
+    authors:
+      - "Ian W. R. Martin"
+      - "Stefan Nagel"
+    id: "https://doi.org/10.1016/j.jfineco.2021.10.006"
+    type: paper
+    location: "CESifo WP 8015 (2019), Propositions 2 and 4"
+    relationship: background
+    author_endorsement: n/a
+    note: "In their Bayesian model the in-sample test rejects with probability tending to one as two dimensions grow proportionally. The strategy using estimates from a different date has zero expected return. The DOI identifies the later journal article."
+  - title: "The Statistical Limit of Arbitrage"
+    authors:
+      - "Rui Da"
+      - "Stefan Nagel"
+      - "Dacheng Xiu"
+    id: "https://doi.org/10.3386/w33070"
+    type: paper
+    location: "NBER WP 33070 (October 2024), Theorem 2, equations (11) and (12)"
+    relationship: background
+    author_endorsement: n/a
+    note: "For factor-neutral portfolios using the specified information, the authors give an asymptotic Sharpe ratio bound and an attaining rule."
+  - title: "Beyond Random Walks"
+    authors:
+      - "Sami Küçükoğlu"
+    id: "https://doi.org/10.21203/rs.3.rs-8027229/v1"
+    type: paper
+    location: "Public abstract, and search excerpts of the journal version (https://doi.org/10.1016/j.eswa.2026.131776)"
+    relationship: background
+    author_endorsement: n/a
+    note: "The abstract describes simulations that compare a rule-based heuristic with a learning agent. Excerpts of the journal version call the trading cost proportional. The citation uses the main title."
+  - title: "Markets Are Not Random, They Are Hard to Predict"
+    authors:
+      - "Miquel Noguer i Alonso"
+    id: "https://arxiv.org/abs/2606.08209"
+    type: paper
+    location: "Proposition 7.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "Draws the distinction between detectable and exploitable patterns in words. Proposition 7.1 concerns a finite optimal capacity under convex costs."
+  - title: "Spurious Predictability in Financial Machine Learning"
+    authors:
+      - "Sotirios D. Nikolopoulos"
+    id: "https://arxiv.org/abs/2604.15531"
+    type: paper
+    location: "Section 3, Proposition 1"
+    relationship: background
+    author_endorsement: n/a
+    note: "For a structured Gaussian search, the best in-sample statistic grows with the effective number of trials even under a centered model."
+  - title: "Pockets of predictability"
+    authors:
+      - "Sajad A. Sheikh"
+      - "Dilawar Ahmad Bhat"
+    id: "https://doi.org/10.1007/s10598-026-09751-2"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "The abstract describes a stochastic model in which capital flows toward a trading signal and depletes its excess return. Predictability decays monotonically when capital responds slowly, and fast-responding capital gives crowding cycles. This entry rests on the abstract alone."
+  - title: "A Computational View of Market Efficiency"
+    authors:
+      - "Jasmina Hasanhodzic"
+      - "Andrew W. Lo"
+      - "Emanuele Viola"
+    id: "https://arxiv.org/abs/0908.4580"
+    type: paper
+    location: "Preprint"
+    relationship: background
+    author_endorsement: n/a
+    note: "Strategies that depend on the m previous observations, with known patterns and no transaction costs. There is no testing problem and no threshold for the record length."
+  - title: "Markets are efficient if and only if P = NP"
+    authors:
+      - "Philip Maymin"
+    id: "https://arxiv.org/abs/1002.2284"
+    type: paper
+    location: "Question 4 and the knapsack comparison"
+    relationship: background
+    author_endorsement: n/a
+    note: "Maymin studies the computational cost of selecting a set of price histories on which to buy."
+  - title: "Minimax Testing of Identity to a Reference Ergodic Markov Chain"
+    authors:
+      - "Geoffrey Wolfer"
+      - "Aryeh Kontorovich"
+    id: "https://arxiv.org/abs/1902.00080"
+    type: paper
+    location: "Preprint"
+    relationship: background
+    author_endorsement: n/a
+    note: "Upper and lower bounds for the sample size of a test that match up to logarithmic factors. There is no reward and no cost."
+  - title: "A Phase Transition in Random Coin Tossing"
+    authors:
+      - "David A. Levin"
+      - "Robin Pemantle"
+      - "Yuval Peres"
+    id: "https://arxiv.org/abs/math/0404098"
+    type: paper
+    location: "Section 1, Theorem 1.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "A hidden renewal process determines when the biased coin is used. Under specified return conditions, sufficiently strong bias gives singularity relative to fair tosses."
+  - title: "Should you believe that this coin is fair?"
+    authors:
+      - "William Bialek"
+    id: "https://arxiv.org/abs/q-bio/0508044"
+    type: paper
+    location: "Equation (21) and the following approximation"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bialek estimates the chance of classifying a fair sequence as biased for a prior on time-dependent bias."
+  - title: "Asymptotically and Minimax Optimal Regret Bounds for Multi-Armed Bandits with Abstention"
+    authors:
+      - "Junwen Yang"
+      - "Tianyuan Jin"
+      - "Vincent Y. F. Tan"
+    id: "https://arxiv.org/abs/2402.15127"
+    type: paper
+    location: "Sections 2 and 3, Theorem 1"
+    relationship: background
+    author_endorsement: n/a
+    note: "In the fixed-regret model, the regret bound for Algorithm 1 involves the minimum of an arm gap and the cost of abstention."
+  - title: "Bandits with Abstention under Expert Advice"
+    authors:
+      - "Stephen Pasteris"
+      - "Alberto Rumi"
+      - "Maximilian Thiessen"
+      - "Shota Saito"
+      - "Atsushi Miyauchi"
+      - "Fabio Vitale"
+      - "Mark Herbster"
+    id: "https://core.ac.uk/works/298327804"
+    type: paper
+    location: "NeurIPS 2024, sections 2 and 3, Theorem 3.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "The learner can take a zero-reward action. The expected reward bound compares with feasible combinations of experts."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "DetectionPrecedesProfit"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "DetectionPrecedesProfit/Verify.lean"
+  sanity_file: "DetectionPrecedesProfit/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 7
+  exact_claims: 18
+  total_claims: 18
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "All 7 compared statements, which cover the 18 claims of the source. None has an external hypothesis."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the proofs and reports the axioms of the compared statements."
+      prompting_notes: "The statements and the proofs were written from the source statement and its written proof."
+  spend_usd: "not tracked"
+  notes: "AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The human author built and operated the automated workflow and oversees release decisions. The Lean 4 kernel checked the library and Verify.lean reported the axioms. Challenge.lean contains sorry placeholders for the comparator. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "Times are counted from 0, while the source counts them from 1. Record lengths may be 0 in the limit statements, and part 7 of detectable_but_untradable also covers positive lengths only. The laws on records are given by point probabilities on a finite set. A strategy has a random seed in any probability space, and V_{m,n} is a supremum over seeds in the lowest universe; optimal_rule gives the bound for every universe. Convergence in mean square and in probability is written out with means and probabilities. The proof differs from the written one in several steps, which sources/lean-proof.md lists."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "DetectionPrecedesProfit"
+  theorems:
+    - name: "model_spec"
+      informal: "Let 0 < θ < 1. For every table H, the initial word and the noises (table entry times tick) have the joint law of m fair signs and n signs of mean θ, all independent. This law does not depend on H. The fair law P_0 and the hidden-table law P_θ are probability distributions on records."
+    - name: "constants_spec"
+      informal: "Let 0 < θ < 1 and c < θ, and put g_j = θ tanh(j artanh θ). The least j ≥ 1 with g_j > c exists, and it is k. Moreover g_1 = θ², g_j = θ((1+θ)^j - (1-θ)^j)/((1+θ)^j + (1-θ)^j) for all j ≥ 0, and the numbers M_r satisfy their recursion, with M_0 = M_1 = 1 and positive denominators for r ≥ 2."
+    - name: "predictable_gain"
+      informal: "Let 0 < θ < 1. Given the signs before a tick, the conditional mean of the tick under P_θ is θ tanh(S artanh θ), where S is the sum of the earlier ticks with the same context. When exactly one earlier time has the same context, the absolute value of this mean is θ²."
+    - name: "optimal_rule"
+      informal: "Let 0 < θ < 1 and 0 ≤ c < θ. For all m and n, the rule f* is a strategy without a seed. Its expected net profit under P_θ is the supremum V_{m,n}, and no strategy does better, whatever the probability space of its random seed."
+    - name: "uniform_trades_and_value"
+      informal: "Let 0 < θ < 1 and 0 ≤ c < θ. As m → ∞, the expected number of trades of f* under P_θ is Bλ + o(1) and V_{m,n} is (g_k - c)Bλ + o(1), both uniformly over all n ≤ m s. If n(m) ≤ m s for all large m and λ → ∞, then the number of trades divided by λ tends to B, and the net profit of f* divided by λ tends to (g_k - c)B, both in P_θ-probability."
+    - name: "detectable_but_untradable"
+      informal: "Let 0 < θ < 1 and 0 ≤ c < θ, and let n = n(m) be any sequence of record lengths, with m → ∞. (1) Some tests of P_0 against P_θ have both error probabilities tending to 0 if and only if n/√N → ∞, and then there are such tests without randomization. (2) If n/√N → 0, the total variation distance between P_0 and P_θ tends to 0. (3) V_{m,n} → 0 if and only if n/s → 0. (4) If λ → κ with 0 < κ < ∞, then V_{m,n} → κ(g_k - c)B. (5) If n/s → ∞, then V_{m,n} → ∞ and the net profit of f* tends to +∞ in P_θ-probability. (6) Detection and V_{m,n} → 0 hold together if and only if n/√N → ∞ and n/s → 0. (7) Some sequence has detection and V_{m,n} → 0 together if and only if c ≥ θ², and the same holds for sequences of positive lengths."
+    - name: "hidden_chain_limits"
+      informal: "Let 0 < θ < 1. Let K be the transition matrix of the words for a uniform table H, and let μ be the law of the word after ⌊m/8⌋ steps from a uniform word. As m → ∞: there is one constant C, which may depend on θ, such that for every integer r ≥ 1 the mean over H of N^(r-1) Σ_y sup |K^t(x,y) - μ(y)|^r tends to 0, where the supremum is over all words x and all integers t ≥ Cm. For every integer r ≥ 1, N^(r-1) Σ_y μ(y)^r tends to M_r in mean square over H."

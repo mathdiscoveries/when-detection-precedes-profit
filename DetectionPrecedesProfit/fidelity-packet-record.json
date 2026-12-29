@@ -1,0 +1,221 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "9d3d4815e39e2be24574d3d5b4eb3777e12061ecd2551ec235dc4fb9c4073108",
+    "lake-manifest.json": "46c3cdc4e5991189eab6e1c1a1797517b48a3842554fc01b55d400cd0b2c19e2",
+    "lakefile.toml": "667bc8d5c3b1bcbe7a0a844f7cfc65241cddf135f7d71399139ca46bb2a8877b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "0d7f028394734ccaaef59f806dd7eec8882de490eb26f81e5a543e4ab01b19c4",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "DetectionPrecedesProfit.agreeProb",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.chain",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.constants_spec",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.constants_spec",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.detectable_but_untradable",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.detectable_but_untradable",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.expectedProfit",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.fairProb",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.halfAgree",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.hidden_chain_limits",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.hidden_chain_limits",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.limitConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.load",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.model_spec",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.optValue",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.predictable_gain",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.profitScale",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.shortLaw",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.tableMean",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.tableProb",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.threshold",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.tvDist",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.uniform_trades_and_value",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DetectionPrecedesProfit.wordLaw",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "DetectionPrecedesProfit.constants_spec": "∃ (θ : ℝ) (c : ℝ) (_ : 0 < θ) (_ : θ < 1) (_ : c < θ), True",
+      "DetectionPrecedesProfit.detectable_but_untradable": "∃ (θ : ℝ) (c : ℝ) (_ : 0 < θ) (_ : θ < 1) (_ : 0 ≤ c) (_ : c < θ), True",
+      "DetectionPrecedesProfit.hidden_chain_limits": "∃ (θ : ℝ) (_ : 0 < θ) (_ : θ < 1), True",
+      "DetectionPrecedesProfit.model_spec": "∃ (θ : ℝ) (_ : 0 < θ) (_ : θ < 1) (m : ℕ) (n : ℕ), True",
+      "DetectionPrecedesProfit.optimal_rule": "∃ (θ : ℝ) (c : ℝ) (_ : 0 < θ) (_ : θ < 1) (_ : 0 ≤ c) (_ : c < θ) (m : ℕ) (n : ℕ), True",
+      "DetectionPrecedesProfit.predictable_gain": "∃ (θ : ℝ) (_ : 0 < θ) (_ : θ < 1) (m : ℕ) (n : ℕ) (z : DetectionPrecedesProfit.Record m n) (t : Fin n), True",
+      "DetectionPrecedesProfit.uniform_trades_and_value": "∃ (θ : ℝ) (c : ℝ) (_ : 0 < θ) (_ : θ < 1) (_ : 0 ≤ c) (_ : c < θ), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "DetectionPrecedesProfit.constants_spec": "7a4acd7207348a0c0c32820c0fbcc0cf9c2ce82049fc2f4308e6cb1aea54a069",
+      "DetectionPrecedesProfit.detectable_but_untradable": "ea5dad25421d63d22f0bffeb4026134adc5d2b05086ca262f314196710f2fcf8",
+      "DetectionPrecedesProfit.hidden_chain_limits": "d21d0bcd4a91cfd18bb5322792beb1f8748086d6145839aac30af9c875243ef3",
+      "DetectionPrecedesProfit.model_spec": "009ed80fe9571e37a6e877dbfc42e3ad8f2ff90c981d246d976c70156a9a3cf1",
+      "DetectionPrecedesProfit.optimal_rule": "96f8299e5f5b792336db26f0aa01146b6cbf0ede78671c999845e1c595dda38e",
+      "DetectionPrecedesProfit.predictable_gain": "e0bd4e66b450718ac74cdea9ceaf9f6426878dc9c1126134834aaf61afd38b6c",
+      "DetectionPrecedesProfit.uniform_trades_and_value": "f61923684a7039fd01412d95f62d0a8060c2603c23a887d712a873c325c87eb4"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "DetectionPrecedesProfit"
+}

@@ -1,0 +1,578 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.AgreeBefore",
+      "type": "{m n : ℕ} → Fin n → DetectionPrecedesProfit.Record m n → DetectionPrecedesProfit.Record m n → Prop",
+      "value": "fun {m n : ℕ} (t : Fin n) (x y : DetectionPrecedesProfit.Record m n) => ∀ (i : Fin (m + n)), ↑i < m + ↑t → x i = y i",
+      "value_typed": "fun {m n : ℕ} (t : Fin n) (x y : DetectionPrecedesProfit.Record m n) =>\n  ∀ (i : Fin (m + n)), (↑i : ℕ) < m + (↑t : ℕ) → x i = y i"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.CanDetect",
+      "type": "{n : ℕ → ℕ} →\n  ((m : ℕ) → DetectionPrecedesProfit.Record m (n m) → ℝ) → ((m : ℕ) → DetectionPrecedesProfit.Record m (n m) → ℝ) → Prop",
+      "value": "fun {n : ℕ → ℕ} (P Q : (m : ℕ) → DetectionPrecedesProfit.Record m (n m) → ℝ) =>\n  ∃ (φ : (m : ℕ) → DetectionPrecedesProfit.Record m (n m) → ℝ),\n    (∀ (m : ℕ), DetectionPrecedesProfit.IsTest (φ m)) ∧\n      Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.mean (P m) (φ m)) Filter.atTop (nhds 0) ∧\n        Filter.Tendsto\n          (fun (m : ℕ) =>\n            DetectionPrecedesProfit.mean (Q m) fun (x : DetectionPrecedesProfit.Record m (n m)) => 1 - φ m x)\n          Filter.atTop (nhds 0)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "measurable",
+              "type": "∀ (x : DetectionPrecedesProfit.Record m n) (t : Fin n), Measurable fun (ω : Ω) => f ω x t"
+            },
+            {
+              "binder": "explicit",
+              "name": "bounded",
+              "type": "∀ (ω : Ω) (x : DetectionPrecedesProfit.Record m n) (t : Fin n), |f ω x t| ≤ 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "predictable",
+              "type": "∀ (ω : Ω) (x y : DetectionPrecedesProfit.Record m n) (t : Fin n), DetectionPrecedesProfit.AgreeBefore t x y → f ω x t = f ω y t"
+            }
+          ],
+          "name": "DetectionPrecedesProfit.IsStrategy.mk",
+          "type": "∀ {m n : ℕ} {Ω : Type u} [inst : MeasurableSpace Ω] {f : Ω → DetectionPrecedesProfit.Record m n → Fin n → ℝ},\n  (∀ (x : DetectionPrecedesProfit.Record m n) (t : Fin n), Measurable fun (ω : Ω) => f ω x t) →\n    (∀ (ω : Ω) (x : DetectionPrecedesProfit.Record m n) (t : Fin n), |f ω x t| ≤ 1) →\n      (∀ (ω : Ω) (x y : DetectionPrecedesProfit.Record m n) (t : Fin n),\n          DetectionPrecedesProfit.AgreeBefore t x y → f ω x t = f ω y t) →\n        DetectionPrecedesProfit.IsStrategy f"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "measurable",
+          "projection": "DetectionPrecedesProfit.IsStrategy.measurable",
+          "type": "∀ (x : DetectionPrecedesProfit.Record m n) (t : Fin n), Measurable fun (ω : Ω) => f ω x t"
+        },
+        {
+          "binder": "explicit",
+          "name": "bounded",
+          "projection": "DetectionPrecedesProfit.IsStrategy.bounded",
+          "type": "∀ (ω : Ω) (x : DetectionPrecedesProfit.Record m n) (t : Fin n), |f ω x t| ≤ 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "predictable",
+          "projection": "DetectionPrecedesProfit.IsStrategy.predictable",
+          "type": "∀ (ω : Ω) (x y : DetectionPrecedesProfit.Record m n) (t : Fin n), DetectionPrecedesProfit.AgreeBefore t x y → f ω x t = f ω y t"
+        }
+      ],
+      "kind": "structure",
+      "name": "DetectionPrecedesProfit.IsStrategy",
+      "type": "{m n : ℕ} → {Ω : Type u} → [MeasurableSpace Ω] → (Ω → DetectionPrecedesProfit.Record m n → Fin n → ℝ) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.IsTest",
+      "type": "{m n : ℕ} → (DetectionPrecedesProfit.Record m n → ℝ) → Prop",
+      "value": "fun {m n : ℕ} (φ : DetectionPrecedesProfit.Record m n → ℝ) =>\n  ∀ (x : DetectionPrecedesProfit.Record m n), 0 ≤ φ x ∧ φ x ≤ 1"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.Record",
+      "type": "ℕ → ℕ → Type",
+      "value": "fun (m n : ℕ) => Fin (m + n) → DetectionPrecedesProfit.Sign"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.Sign",
+      "type": "Type",
+      "value": "ℤˣ"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.Table",
+      "type": "ℕ → Type",
+      "value": "fun (m : ℕ) => DetectionPrecedesProfit.Word m → DetectionPrecedesProfit.Sign"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.Word",
+      "type": "ℕ → Type",
+      "value": "fun (m : ℕ) => Fin m → DetectionPrecedesProfit.Sign"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.agreeProb",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (θ : ℝ) (j : ℕ) => ((1 + θ) ^ j + (1 - θ) ^ j) / 2 ^ j"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.bestRule",
+      "type": "ℝ → ℝ → {m n : ℕ} → DetectionPrecedesProfit.Record m n → Fin n → ℝ",
+      "value": "fun (θ c : ℝ) {m n : ℕ} (x : DetectionPrecedesProfit.Record m n) (t : Fin n) =>\n  if ↑(DetectionPrecedesProfit.threshold θ c) ≤ |DetectionPrecedesProfit.score x t| then\n    ↑(DetectionPrecedesProfit.score x t).sign\n  else 0",
+      "value_typed": "fun (θ c : ℝ) {m n : ℕ} (x : DetectionPrecedesProfit.Record m n) (t : Fin n) =>\n  if (↑(DetectionPrecedesProfit.threshold θ c) : ℤ) ≤ |DetectionPrecedesProfit.score x t| then\n    (↑(DetectionPrecedesProfit.score x t).sign : ℝ)\n  else 0"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.chain",
+      "type": "{m : ℕ} →\n  ℝ → DetectionPrecedesProfit.Table m → Matrix (DetectionPrecedesProfit.Word m) (DetectionPrecedesProfit.Word m) ℝ",
+      "value": "fun {m : ℕ} (θ : ℝ) (H : DetectionPrecedesProfit.Table m) =>\n  Matrix.of fun (w w' : DetectionPrecedesProfit.Word m) =>\n    ∑ z : DetectionPrecedesProfit.Sign,\n      if w' = DetectionPrecedesProfit.shift w z then (1 + θ * DetectionPrecedesProfit.signVal (H w * z)) / 2 else 0",
+      "value_typed": "fun {m : ℕ} (θ : ℝ) (H : DetectionPrecedesProfit.Table m) =>\n  (Matrix.of :\n      (DetectionPrecedesProfit.Word m → DetectionPrecedesProfit.Word m → ℝ) →\n        Matrix (DetectionPrecedesProfit.Word m) (DetectionPrecedesProfit.Word m) ℝ)\n    fun (w w' : DetectionPrecedesProfit.Word m) =>\n    ∑ z : DetectionPrecedesProfit.Sign,\n      if w' = DetectionPrecedesProfit.shift w z then (1 + θ * DetectionPrecedesProfit.signVal (H w * z)) / 2 else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "DetectionPrecedesProfit.context.eq_1",
+          "statement": "∀ {m n : ℕ} (x : DetectionPrecedesProfit.Record m n) (t : Fin n) (i : Fin m), DetectionPrecedesProfit.context x t i = x ⟨(↑t : ℕ) + (↑i : ℕ), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.context",
+      "type": "{m n : ℕ} → DetectionPrecedesProfit.Record m n → Fin n → DetectionPrecedesProfit.Word m",
+      "value": "fun {m n : ℕ} (x : DetectionPrecedesProfit.Record m n) (t : Fin n) (i : Fin m) => x ⟨↑t + ↑i, ⋯⟩",
+      "value_typed": "fun {m n : ℕ} (x : DetectionPrecedesProfit.Record m n) (t : Fin n) (i : Fin m) => x ⟨(↑t : ℕ) + (↑i : ℕ), ⋯⟩"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.edge",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (θ : ℝ) (j : ℕ) => θ * Real.tanh (↑j * Real.artanh θ)",
+      "value_typed": "fun (θ : ℝ) (j : ℕ) => θ * Real.tanh ((↑j : ℝ) * Real.artanh θ)"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.expectedProfit",
+      "type": "{m n : ℕ} →\n  {Ω : Type u} →\n    [inst : MeasurableSpace Ω] →\n      ℝ → ℝ → MeasureTheory.Measure Ω → (Ω → DetectionPrecedesProfit.Record m n → Fin n → ℝ) → ℝ",
+      "value": "fun {m n : ℕ} {Ω : Type u} [MeasurableSpace Ω] (θ c : ℝ) (ρ : MeasureTheory.Measure Ω)\n    (f : Ω → DetectionPrecedesProfit.Record m n → Fin n → ℝ) =>\n  ∫ (ω : Ω),\n    DetectionPrecedesProfit.mean (DetectionPrecedesProfit.hiddenProb θ m n)\n      (DetectionPrecedesProfit.netProfit c (f ω)) ∂ρ"
+    },
+    {
+      "equations": [
+        {
+          "name": "DetectionPrecedesProfit.fairProb.eq_1",
+          "statement": "∀ (m n : ℕ) (x : DetectionPrecedesProfit.Record m n), DetectionPrecedesProfit.fairProb m n x = (1 / 2) ^ (m + n)"
+        }
+      ],
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.fairProb",
+      "type": "(m n : ℕ) → DetectionPrecedesProfit.Record m n → ℝ",
+      "value": "fun (m n : ℕ) (x : DetectionPrecedesProfit.Record m n) => (1 / 2) ^ (m + n)"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.halfAgree",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (θ : ℝ) (j : ℕ) => DetectionPrecedesProfit.agreeProb θ j / 2"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.hiddenProb",
+      "type": "ℝ → (m n : ℕ) → DetectionPrecedesProfit.Record m n → ℝ",
+      "value": "fun (θ : ℝ) (m n : ℕ) (x : DetectionPrecedesProfit.Record m n) =>\n  DetectionPrecedesProfit.tableMean fun (H : DetectionPrecedesProfit.Table m) => DetectionPrecedesProfit.tableProb θ H x"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.limitConst",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (θ c : ℝ) =>\n  DetectionPrecedesProfit.agreeProb θ (DetectionPrecedesProfit.threshold θ c) *\n      DetectionPrecedesProfit.limitMoment θ (DetectionPrecedesProfit.threshold θ c + 1) /\n    ↑(DetectionPrecedesProfit.threshold θ c + 1).factorial",
+      "value_typed": "fun (θ c : ℝ) =>\n  DetectionPrecedesProfit.agreeProb θ (DetectionPrecedesProfit.threshold θ c) *\n      DetectionPrecedesProfit.limitMoment θ (DetectionPrecedesProfit.threshold θ c + 1) /\n    (↑(DetectionPrecedesProfit.threshold θ c + 1).factorial : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.limitMoment",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (θ : ℝ) (r : ℕ) => DetectionPrecedesProfit.momentStep θ r r"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.load",
+      "type": "ℝ → ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (θ c : ℝ) (m n : ℕ) =>\n  ↑n ^ (DetectionPrecedesProfit.threshold θ c + 1) / (2 ^ m) ^ DetectionPrecedesProfit.threshold θ c",
+      "value_typed": "fun (θ c : ℝ) (m n : ℕ) =>\n  (↑n : ℝ) ^ (DetectionPrecedesProfit.threshold θ c + 1) / (2 ^ m) ^ DetectionPrecedesProfit.threshold θ c"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.mean",
+      "type": "{m n : ℕ} → (DetectionPrecedesProfit.Record m n → ℝ) → (DetectionPrecedesProfit.Record m n → ℝ) → ℝ",
+      "value": "fun {m n : ℕ} (P F : DetectionPrecedesProfit.Record m n → ℝ) => ∑ x : DetectionPrecedesProfit.Record m n, P x * F x"
+    },
+    {
+      "equations": [
+        {
+          "name": "DetectionPrecedesProfit.momentStep.eq_1",
+          "statement": "∀ (θ : ℝ) (x : ℕ), DetectionPrecedesProfit.momentStep θ 0 x = 1"
+        },
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "DetectionPrecedesProfit.momentStep.eq_2",
+          "statement": "∀ (θ : ℝ) (x s : ℕ), DetectionPrecedesProfit.momentStep θ s.succ x = if x ≤ 1 then 1 else (∑ j ∈ Finset.Ico 1 x, (↑(x.choose j) : ℝ) * DetectionPrecedesProfit.halfAgree θ j * DetectionPrecedesProfit.halfAgree θ (x - j) * DetectionPrecedesProfit.momentStep θ s j * DetectionPrecedesProfit.momentStep θ s (x - j)) / (1 - 2 * DetectionPrecedesProfit.halfAgree θ x)"
+        }
+      ],
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.momentStep",
+      "type": "ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (θ : ℝ) (x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℝ) x (DetectionPrecedesProfit.momentStep._f θ) x_1"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.netProfit",
+      "type": "{m n : ℕ} → ℝ → (DetectionPrecedesProfit.Record m n → Fin n → ℝ) → DetectionPrecedesProfit.Record m n → ℝ",
+      "value": "fun {m n : ℕ} (c : ℝ) (f : DetectionPrecedesProfit.Record m n → Fin n → ℝ) (x : DetectionPrecedesProfit.Record m n) =>\n  ∑ t : Fin n, (f x t * DetectionPrecedesProfit.signVal (DetectionPrecedesProfit.tick x t) - c * |f x t|)"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.optValue",
+      "type": "ℝ → ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (θ c : ℝ) (m n : ℕ) =>\n  sSup\n    {v : ℝ |\n      ∃ (Ω : Type) (x : MeasurableSpace Ω) (ρ : MeasureTheory.Measure Ω) (f :\n        Ω → DetectionPrecedesProfit.Record m n → Fin n → ℝ),\n        MeasureTheory.IsProbabilityMeasure ρ ∧\n          DetectionPrecedesProfit.IsStrategy f ∧ v = DetectionPrecedesProfit.expectedProfit θ c ρ f}"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.prob",
+      "type": "{m n : ℕ} → (DetectionPrecedesProfit.Record m n → ℝ) → Set (DetectionPrecedesProfit.Record m n) → ℝ",
+      "value": "fun {m n : ℕ} (P : DetectionPrecedesProfit.Record m n → ℝ) (A : Set (DetectionPrecedesProfit.Record m n)) =>\n  ∑ x : DetectionPrecedesProfit.Record m n, A.indicator P x"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.profitScale",
+      "type": "ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (θ c : ℝ) (m : ℕ) => (2 ^ m) ^ (1 - 1 / (↑(DetectionPrecedesProfit.threshold θ c) + 1))",
+      "value_typed": "fun (θ c : ℝ) (m : ℕ) => (2 ^ m) ^ (1 - 1 / ((↑(DetectionPrecedesProfit.threshold θ c) : ℝ) + 1))"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.score",
+      "type": "{m n : ℕ} → DetectionPrecedesProfit.Record m n → Fin n → ℤ",
+      "value": "fun {m n : ℕ} (x : DetectionPrecedesProfit.Record m n) (t : Fin n) =>\n  ∑ i : Fin n with i < t ∧ DetectionPrecedesProfit.context x i = DetectionPrecedesProfit.context x t,\n    ↑(DetectionPrecedesProfit.tick x i)",
+      "value_typed": "fun {m n : ℕ} (x : DetectionPrecedesProfit.Record m n) (t : Fin n) =>\n  ∑ i : Fin n with i < t ∧ DetectionPrecedesProfit.context x i = DetectionPrecedesProfit.context x t,\n    (↑(DetectionPrecedesProfit.tick x i) : ℤ)"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.shift",
+      "type": "{m : ℕ} → DetectionPrecedesProfit.Word m → DetectionPrecedesProfit.Sign → DetectionPrecedesProfit.Word m",
+      "value": "fun {m : ℕ} (w : DetectionPrecedesProfit.Word m) (z : DetectionPrecedesProfit.Sign) (i : Fin m) =>\n  if h : ↑i + 1 < m then w ⟨↑i + 1, h⟩ else z",
+      "value_typed": "fun {m : ℕ} (w : DetectionPrecedesProfit.Word m) (z : DetectionPrecedesProfit.Sign) (i : Fin m) =>\n  if h : (↑i : ℕ) + 1 < m then w ⟨(↑i : ℕ) + 1, h⟩ else z"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.shortLaw",
+      "type": "{m : ℕ} → ℝ → DetectionPrecedesProfit.Table m → DetectionPrecedesProfit.Word m → ℝ",
+      "value": "fun {m : ℕ} (θ : ℝ) (H : DetectionPrecedesProfit.Table m) => DetectionPrecedesProfit.wordLaw θ H (m / 8)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.signVal",
+      "type": "DetectionPrecedesProfit.Sign → ℝ",
+      "value": "fun (s : DetectionPrecedesProfit.Sign) => ↑↑s",
+      "value_typed": "fun (s : DetectionPrecedesProfit.Sign) => (↑(↑s : ℤ) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.start",
+      "type": "{m n : ℕ} → DetectionPrecedesProfit.Record m n → DetectionPrecedesProfit.Word m",
+      "value": "fun {m n : ℕ} (x : DetectionPrecedesProfit.Record m n) (i : Fin m) => x (Fin.castAdd n i)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.tableMean",
+      "type": "{m : ℕ} → (DetectionPrecedesProfit.Table m → ℝ) → ℝ",
+      "value": "fun {m : ℕ} (F : DetectionPrecedesProfit.Table m → ℝ) =>\n  (∑ H : DetectionPrecedesProfit.Table m, F H) / ↑(Fintype.card (DetectionPrecedesProfit.Table m))",
+      "value_typed": "fun {m : ℕ} (F : DetectionPrecedesProfit.Table m → ℝ) =>\n  (∑ H : DetectionPrecedesProfit.Table m, F H) / (↑(Fintype.card (DetectionPrecedesProfit.Table m)) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.tableProb",
+      "type": "{m n : ℕ} → ℝ → DetectionPrecedesProfit.Table m → DetectionPrecedesProfit.Record m n → ℝ",
+      "value": "fun {m n : ℕ} (θ : ℝ) (H : DetectionPrecedesProfit.Table m) (x : DetectionPrecedesProfit.Record m n) =>\n  (1 / 2) ^ m *\n    ∏ t : Fin n,\n      (1 +\n          θ *\n            DetectionPrecedesProfit.signVal\n              (H (DetectionPrecedesProfit.context x t) * DetectionPrecedesProfit.tick x t)) /\n        2"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.threshold",
+      "type": "ℝ → ℝ → ℕ",
+      "value": "fun (θ c : ℝ) => sInf {j : ℕ | 1 ≤ j ∧ c < DetectionPrecedesProfit.edge θ j}"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.tick",
+      "type": "{m n : ℕ} → DetectionPrecedesProfit.Record m n → Fin n → DetectionPrecedesProfit.Sign",
+      "value": "fun {m n : ℕ} (x : DetectionPrecedesProfit.Record m n) (t : Fin n) => x (Fin.natAdd m t)"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.tradeCount",
+      "type": "ℝ → ℝ → {m n : ℕ} → DetectionPrecedesProfit.Record m n → ℝ",
+      "value": "fun (θ c : ℝ) {m n : ℕ} (x : DetectionPrecedesProfit.Record m n) =>\n  ∑ t : Fin n, |DetectionPrecedesProfit.bestRule θ c x t|"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.tvDist",
+      "type": "{m n : ℕ} → (DetectionPrecedesProfit.Record m n → ℝ) → (DetectionPrecedesProfit.Record m n → ℝ) → ℝ",
+      "value": "fun {m n : ℕ} (P Q : DetectionPrecedesProfit.Record m n → ℝ) =>\n  ⨆ (A : Set (DetectionPrecedesProfit.Record m n)),\n    |DetectionPrecedesProfit.prob P A - DetectionPrecedesProfit.prob Q A|"
+    },
+    {
+      "kind": "def",
+      "name": "DetectionPrecedesProfit.wordLaw",
+      "type": "{m : ℕ} → ℝ → DetectionPrecedesProfit.Table m → ℕ → DetectionPrecedesProfit.Word m → ℝ",
+      "value": "fun {m : ℕ} (θ : ℝ) (H : DetectionPrecedesProfit.Table m) (t : ℕ) =>\n  Matrix.vecMul (fun (x : DetectionPrecedesProfit.Word m) => (1 / 2) ^ m) (DetectionPrecedesProfit.chain θ H ^ t)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "DetectionPrecedesProfit.agreeProb",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.chain",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.constants_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.constants_spec",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.detectable_but_untradable",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.detectable_but_untradable",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.expectedProfit",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.fairProb",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.halfAgree",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.hidden_chain_limits",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.hidden_chain_limits",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.limitConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.load",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.model_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.optValue",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.predictable_gain",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.profitScale",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.shortLaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.tableMean",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.tableProb",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.threshold",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.tvDist",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.uniform_trades_and_value",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "DetectionPrecedesProfit.wordLaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "DetectionPrecedesProfit.constants_spec",
+      "statement": "∀ (θ c : ℝ), 0 < θ → θ < 1 → c < θ → IsLeast {j : ℕ | 1 ≤ j ∧ c < DetectionPrecedesProfit.edge θ j} (DetectionPrecedesProfit.threshold θ c) ∧ DetectionPrecedesProfit.edge θ 1 = θ ^ 2 ∧ (∀ (j : ℕ), DetectionPrecedesProfit.edge θ j = θ * (((1 + θ) ^ j - (1 - θ) ^ j) / ((1 + θ) ^ j + (1 - θ) ^ j))) ∧ DetectionPrecedesProfit.limitMoment θ 0 = 1 ∧ DetectionPrecedesProfit.limitMoment θ 1 = 1 ∧ ∀ (r : ℕ), 2 ≤ r → 0 < 1 - 2 * DetectionPrecedesProfit.halfAgree θ r ∧ DetectionPrecedesProfit.limitMoment θ r = (∑ j ∈ Finset.Ico 1 r, ↑(r.choose j) * DetectionPrecedesProfit.halfAgree θ j * DetectionPrecedesProfit.halfAgree θ (r - j) * DetectionPrecedesProfit.limitMoment θ j * DetectionPrecedesProfit.limitMoment θ (r - j)) / (1 - 2 * DetectionPrecedesProfit.halfAgree θ r)",
+      "statement_sha256": "7a4acd7207348a0c0c32820c0fbcc0cf9c2ce82049fc2f4308e6cb1aea54a069",
+      "statement_typed": "∀ (θ c : ℝ), 0 < θ → θ < 1 → c < θ → IsLeast {j : ℕ | 1 ≤ j ∧ c < DetectionPrecedesProfit.edge θ j} (DetectionPrecedesProfit.threshold θ c) ∧ DetectionPrecedesProfit.edge θ 1 = θ ^ 2 ∧ (∀ (j : ℕ), DetectionPrecedesProfit.edge θ j = θ * (((1 + θ) ^ j - (1 - θ) ^ j) / ((1 + θ) ^ j + (1 - θ) ^ j))) ∧ DetectionPrecedesProfit.limitMoment θ 0 = 1 ∧ DetectionPrecedesProfit.limitMoment θ 1 = 1 ∧ ∀ (r : ℕ), 2 ≤ r → 0 < 1 - 2 * DetectionPrecedesProfit.halfAgree θ r ∧ DetectionPrecedesProfit.limitMoment θ r = (∑ j ∈ Finset.Ico 1 r, (↑(r.choose j) : ℝ) * DetectionPrecedesProfit.halfAgree θ j * DetectionPrecedesProfit.halfAgree θ (r - j) * DetectionPrecedesProfit.limitMoment θ j * DetectionPrecedesProfit.limitMoment θ (r - j)) / (1 - 2 * DetectionPrecedesProfit.halfAgree θ r)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "DetectionPrecedesProfit.detectable_but_untradable",
+      "statement": "∀ (θ c : ℝ), 0 < θ → θ < 1 → 0 ≤ c → c < θ → (∀ (n : ℕ → ℕ), ((DetectionPrecedesProfit.CanDetect (fun (m : ℕ) => DetectionPrecedesProfit.fairProb m (n m)) fun (m : ℕ) => DetectionPrecedesProfit.hiddenProb θ m (n m)) ↔ Filter.Tendsto (fun (m : ℕ) => ↑(n m) / √(2 ^ m)) Filter.atTop Filter.atTop) ∧ (Filter.Tendsto (fun (m : ℕ) => ↑(n m) / √(2 ^ m)) Filter.atTop Filter.atTop → ∃ (R : (m : ℕ) → Set (DetectionPrecedesProfit.Record m (n m))), Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.prob (DetectionPrecedesProfit.fairProb m (n m)) (R m)) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.prob (DetectionPrecedesProfit.hiddenProb θ m (n m)) (R m)ᶜ) Filter.atTop (nhds 0))) ∧ (∀ (n : ℕ → ℕ), Filter.Tendsto (fun (m : ℕ) => ↑(n m) / √(2 ^ m)) Filter.atTop (nhds 0) → Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.tvDist (DetectionPrecedesProfit.fairProb m (n m)) (DetectionPrecedesProfit.hiddenProb θ m (n m))) Filter.atTop (nhds 0)) ∧ (∀ (n : ℕ → ℕ), Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.optValue θ c m (n m)) Filter.atTop (nhds 0) ↔ Filter.Tendsto (fun (m : ℕ) => ↑(n m) / DetectionPrecedesProfit.profitScale θ c m) Filter.atTop (nhds 0)) ∧ (∀ (κ : ℝ), 0 < κ → ∀ (n : ℕ → ℕ), Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.load θ c m (n m)) Filter.atTop (nhds κ) → Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.optValue θ c m (n m)) Filter.atTop (nhds (κ * (DetectionPrecedesProfit.edge θ (DetectionPrecedesProfit.threshold θ c) - c) * DetectionPrecedesProfit.limitConst θ c))) ∧ (∀ (n : ℕ → ℕ), Filter.Tendsto (fun (m : ℕ) => ↑(n m) / DetectionPrecedesProfit.profitScale θ c m) Filter.atTop Filter.atTop → Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.optValue θ c m (n m)) Filter.atTop Filter.atTop ∧ ∀ (A : ℝ), Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.prob (DetectionPrecedesProfit.hiddenProb θ m (n m)) {x : DetectionPrecedesProfit.Record m (n m) | DetectionPrecedesProfit.netProfit c (DetectionPrecedesProfit.bestRule θ c) x ≤ A}) Filter.atTop (nhds 0)) ∧ (∀ (n : ℕ → ℕ), (DetectionPrecedesProfit.CanDetect (fun (m : ℕ) => DetectionPrecedesProfit.fairProb m (n m)) fun (m : ℕ) => DetectionPrecedesProfit.hiddenProb θ m (n m)) ∧ Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.optValue θ c m (n m)) Filter.atTop (nhds 0) ↔ Filter.Tendsto (fun (m : ℕ) => ↑(n m) / √(2 ^ m)) Filter.atTop Filter.atTop ∧ Filter.Tendsto (fun (m : ℕ) => ↑(n m) / DetectionPrecedesProfit.profitScale θ c m) Filter.atTop (nhds 0)) ∧ ((∃ (n : ℕ → ℕ), (DetectionPrecedesProfit.CanDetect (fun (m : ℕ) => DetectionPrecedesProfit.fairProb m (n m)) fun (m : ℕ) => DetectionPrecedesProfit.hiddenProb θ m (n m)) ∧ Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.optValue θ c m (n m)) Filter.atTop (nhds 0)) ↔ θ ^ 2 ≤ c) ∧ ((∃ (n : ℕ → ℕ), (∀ (m : ℕ), 1 ≤ n m) ∧ (DetectionPrecedesProfit.CanDetect (fun (m : ℕ) => DetectionPrecedesProfit.fairProb m (n m)) fun (m : ℕ) => DetectionPrecedesProfit.hiddenProb θ m (n m)) ∧ Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.optValue θ c m (n m)) Filter.atTop (nhds 0)) ↔ θ ^ 2 ≤ c)",
+      "statement_sha256": "ea5dad25421d63d22f0bffeb4026134adc5d2b05086ca262f314196710f2fcf8",
+      "statement_typed": "∀ (θ c : ℝ), 0 < θ → θ < 1 → 0 ≤ c → c < θ → (∀ (n : ℕ → ℕ), ((DetectionPrecedesProfit.CanDetect (fun (m : ℕ) => DetectionPrecedesProfit.fairProb m (n m)) fun (m : ℕ) => DetectionPrecedesProfit.hiddenProb θ m (n m)) ↔ Filter.Tendsto (fun (m : ℕ) => (↑(n m) : ℝ) / √(2 ^ m)) Filter.atTop Filter.atTop) ∧ (Filter.Tendsto (fun (m : ℕ) => (↑(n m) : ℝ) / √(2 ^ m)) Filter.atTop Filter.atTop → ∃ (R : (m : ℕ) → Set (DetectionPrecedesProfit.Record m (n m))), Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.prob (DetectionPrecedesProfit.fairProb m (n m)) (R m)) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.prob (DetectionPrecedesProfit.hiddenProb θ m (n m)) (R m)ᶜ) Filter.atTop (nhds 0))) ∧ (∀ (n : ℕ → ℕ), Filter.Tendsto (fun (m : ℕ) => (↑(n m) : ℝ) / √(2 ^ m)) Filter.atTop (nhds 0) → Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.tvDist (DetectionPrecedesProfit.fairProb m (n m)) (DetectionPrecedesProfit.hiddenProb θ m (n m))) Filter.atTop (nhds 0)) ∧ (∀ (n : ℕ → ℕ), Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.optValue θ c m (n m)) Filter.atTop (nhds 0) ↔ Filter.Tendsto (fun (m : ℕ) => (↑(n m) : ℝ) / DetectionPrecedesProfit.profitScale θ c m) Filter.atTop (nhds 0)) ∧ (∀ (κ : ℝ), 0 < κ → ∀ (n : ℕ → ℕ), Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.load θ c m (n m)) Filter.atTop (nhds κ) → Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.optValue θ c m (n m)) Filter.atTop (nhds (κ * (DetectionPrecedesProfit.edge θ (DetectionPrecedesProfit.threshold θ c) - c) * DetectionPrecedesProfit.limitConst θ c))) ∧ (∀ (n : ℕ → ℕ), Filter.Tendsto (fun (m : ℕ) => (↑(n m) : ℝ) / DetectionPrecedesProfit.profitScale θ c m) Filter.atTop Filter.atTop → Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.optValue θ c m (n m)) Filter.atTop Filter.atTop ∧ ∀ (A : ℝ), Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.prob (DetectionPrecedesProfit.hiddenProb θ m (n m)) {x : DetectionPrecedesProfit.Record m (n m) | DetectionPrecedesProfit.netProfit c (DetectionPrecedesProfit.bestRule θ c) x ≤ A}) Filter.atTop (nhds 0)) ∧ (∀ (n : ℕ → ℕ), (DetectionPrecedesProfit.CanDetect (fun (m : ℕ) => DetectionPrecedesProfit.fairProb m (n m)) fun (m : ℕ) => DetectionPrecedesProfit.hiddenProb θ m (n m)) ∧ Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.optValue θ c m (n m)) Filter.atTop (nhds 0) ↔ Filter.Tendsto (fun (m : ℕ) => (↑(n m) : ℝ) / √(2 ^ m)) Filter.atTop Filter.atTop ∧ Filter.Tendsto (fun (m : ℕ) => (↑(n m) : ℝ) / DetectionPrecedesProfit.profitScale θ c m) Filter.atTop (nhds 0)) ∧ ((∃ (n : ℕ → ℕ), (DetectionPrecedesProfit.CanDetect (fun (m : ℕ) => DetectionPrecedesProfit.fairProb m (n m)) fun (m : ℕ) => DetectionPrecedesProfit.hiddenProb θ m (n m)) ∧ Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.optValue θ c m (n m)) Filter.atTop (nhds 0)) ↔ θ ^ 2 ≤ c) ∧ ((∃ (n : ℕ → ℕ), (∀ (m : ℕ), 1 ≤ n m) ∧ (DetectionPrecedesProfit.CanDetect (fun (m : ℕ) => DetectionPrecedesProfit.fairProb m (n m)) fun (m : ℕ) => DetectionPrecedesProfit.hiddenProb θ m (n m)) ∧ Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.optValue θ c m (n m)) Filter.atTop (nhds 0)) ↔ θ ^ 2 ≤ c)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "DetectionPrecedesProfit.hidden_chain_limits",
+      "statement": "∀ (θ : ℝ), 0 < θ → θ < 1 → (∃ (C : ℝ), ∀ (r : ℕ), 1 ≤ r → Filter.Tendsto (fun (m : ℕ) => (2 ^ m) ^ (r - 1) * DetectionPrecedesProfit.tableMean fun (H : DetectionPrecedesProfit.Table m) => ∑ y : DetectionPrecedesProfit.Word m, ⨆ (i : DetectionPrecedesProfit.Word m × { t : ℕ // C * ↑m ≤ ↑t }), |(DetectionPrecedesProfit.chain θ H ^ ↑i.2) i.1 y - DetectionPrecedesProfit.shortLaw θ H y| ^ r) Filter.atTop (nhds 0)) ∧ ∀ (r : ℕ), 1 ≤ r → Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.tableMean fun (H : DetectionPrecedesProfit.Table m) => ((2 ^ m) ^ (r - 1) * ∑ y : DetectionPrecedesProfit.Word m, DetectionPrecedesProfit.shortLaw θ H y ^ r - DetectionPrecedesProfit.limitMoment θ r) ^ 2) Filter.atTop (nhds 0)",
+      "statement_sha256": "d21d0bcd4a91cfd18bb5322792beb1f8748086d6145839aac30af9c875243ef3",
+      "statement_typed": "∀ (θ : ℝ), 0 < θ → θ < 1 → (∃ (C : ℝ), ∀ (r : ℕ), 1 ≤ r → Filter.Tendsto (fun (m : ℕ) => (2 ^ m) ^ (r - 1) * DetectionPrecedesProfit.tableMean fun (H : DetectionPrecedesProfit.Table m) => ∑ y : DetectionPrecedesProfit.Word m, ⨆ (i : DetectionPrecedesProfit.Word m × { t : ℕ // C * (↑m : ℝ) ≤ (↑t : ℝ) }), |(DetectionPrecedesProfit.chain θ H ^ (↑i.2 : ℕ)) i.1 y - DetectionPrecedesProfit.shortLaw θ H y| ^ r) Filter.atTop (nhds 0)) ∧ ∀ (r : ℕ), 1 ≤ r → Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.tableMean fun (H : DetectionPrecedesProfit.Table m) => ((2 ^ m) ^ (r - 1) * ∑ y : DetectionPrecedesProfit.Word m, DetectionPrecedesProfit.shortLaw θ H y ^ r - DetectionPrecedesProfit.limitMoment θ r) ^ 2) Filter.atTop (nhds 0)"
+    },
+    {
+      "name": "DetectionPrecedesProfit.model_spec",
+      "statement": "∀ (θ : ℝ), 0 < θ → θ < 1 → ∀ (m n : ℕ), (∀ (H : DetectionPrecedesProfit.Table m) (w : DetectionPrecedesProfit.Word m) (e : Fin n → DetectionPrecedesProfit.Sign), DetectionPrecedesProfit.prob (DetectionPrecedesProfit.tableProb θ H) {x : DetectionPrecedesProfit.Record m n | DetectionPrecedesProfit.start x = w ∧ ∀ (t : Fin n), H (DetectionPrecedesProfit.context x t) * DetectionPrecedesProfit.tick x t = e t} = (1 / 2) ^ m * ∏ t : Fin n, (1 + θ * DetectionPrecedesProfit.signVal (e t)) / 2) ∧ ((∀ (x : DetectionPrecedesProfit.Record m n), 0 ≤ DetectionPrecedesProfit.fairProb m n x) ∧ ∑ x : DetectionPrecedesProfit.Record m n, DetectionPrecedesProfit.fairProb m n x = 1) ∧ (∀ (x : DetectionPrecedesProfit.Record m n), 0 ≤ DetectionPrecedesProfit.hiddenProb θ m n x) ∧ ∑ x : DetectionPrecedesProfit.Record m n, DetectionPrecedesProfit.hiddenProb θ m n x = 1",
+      "statement_sha256": "009ed80fe9571e37a6e877dbfc42e3ad8f2ff90c981d246d976c70156a9a3cf1"
+    },
+    {
+      "name": "DetectionPrecedesProfit.optimal_rule",
+      "statement": "∀ (θ c : ℝ), 0 < θ → θ < 1 → 0 ≤ c → c < θ → ∀ (m n : ℕ), (DetectionPrecedesProfit.IsStrategy fun (x : Unit) (x_1 : DetectionPrecedesProfit.Record m n) => DetectionPrecedesProfit.bestRule θ c x_1) ∧ DetectionPrecedesProfit.mean (DetectionPrecedesProfit.hiddenProb θ m n) (DetectionPrecedesProfit.netProfit c (DetectionPrecedesProfit.bestRule θ c)) = DetectionPrecedesProfit.optValue θ c m n ∧ ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (ρ : MeasureTheory.Measure Ω) (f : Ω → DetectionPrecedesProfit.Record m n → Fin n → ℝ), MeasureTheory.IsProbabilityMeasure ρ → DetectionPrecedesProfit.IsStrategy f → DetectionPrecedesProfit.expectedProfit θ c ρ f ≤ DetectionPrecedesProfit.mean (DetectionPrecedesProfit.hiddenProb θ m n) (DetectionPrecedesProfit.netProfit c (DetectionPrecedesProfit.bestRule θ c))",
+      "statement_sha256": "96f8299e5f5b792336db26f0aa01146b6cbf0ede78671c999845e1c595dda38e"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "name": "DetectionPrecedesProfit.predictable_gain",
+      "statement": "∀ (θ : ℝ), 0 < θ → θ < 1 → ∀ {m n : ℕ} (z : DetectionPrecedesProfit.Record m n) (t : Fin n), 0 < DetectionPrecedesProfit.prob (DetectionPrecedesProfit.hiddenProb θ m n) {x : DetectionPrecedesProfit.Record m n | DetectionPrecedesProfit.AgreeBefore t z x} ∧ DetectionPrecedesProfit.mean (DetectionPrecedesProfit.hiddenProb θ m n) ({x : DetectionPrecedesProfit.Record m n | DetectionPrecedesProfit.AgreeBefore t z x}.indicator fun (x : DetectionPrecedesProfit.Record m n) => DetectionPrecedesProfit.signVal (DetectionPrecedesProfit.tick x t)) = θ * Real.tanh (↑(DetectionPrecedesProfit.score z t) * Real.artanh θ) * DetectionPrecedesProfit.prob (DetectionPrecedesProfit.hiddenProb θ m n) {x : DetectionPrecedesProfit.Record m n | DetectionPrecedesProfit.AgreeBefore t z x} ∧ ({i : Fin n | i < t ∧ DetectionPrecedesProfit.context z i = DetectionPrecedesProfit.context z t}.ncard = 1 → |θ * Real.tanh (↑(DetectionPrecedesProfit.score z t) * Real.artanh θ)| = θ ^ 2)",
+      "statement_sha256": "e0bd4e66b450718ac74cdea9ceaf9f6426878dc9c1126134834aaf61afd38b6c",
+      "statement_typed": "∀ (θ : ℝ), 0 < θ → θ < 1 → ∀ {m n : ℕ} (z : DetectionPrecedesProfit.Record m n) (t : Fin n), 0 < DetectionPrecedesProfit.prob (DetectionPrecedesProfit.hiddenProb θ m n) {x : DetectionPrecedesProfit.Record m n | DetectionPrecedesProfit.AgreeBefore t z x} ∧ DetectionPrecedesProfit.mean (DetectionPrecedesProfit.hiddenProb θ m n) ({x : DetectionPrecedesProfit.Record m n | DetectionPrecedesProfit.AgreeBefore t z x}.indicator fun (x : DetectionPrecedesProfit.Record m n) => DetectionPrecedesProfit.signVal (DetectionPrecedesProfit.tick x t)) = θ * Real.tanh ((↑(DetectionPrecedesProfit.score z t) : ℝ) * Real.artanh θ) * DetectionPrecedesProfit.prob (DetectionPrecedesProfit.hiddenProb θ m n) {x : DetectionPrecedesProfit.Record m n | DetectionPrecedesProfit.AgreeBefore t z x} ∧ ({i : Fin n | i < t ∧ DetectionPrecedesProfit.context z i = DetectionPrecedesProfit.context z t}.ncard = 1 → |θ * Real.tanh ((↑(DetectionPrecedesProfit.score z t) : ℝ) * Real.artanh θ)| = θ ^ 2)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "DetectionPrecedesProfit.uniform_trades_and_value",
+      "statement": "∀ (θ c : ℝ), 0 < θ → θ < 1 → 0 ≤ c → c < θ → (∀ (ε : ℝ), 0 < ε → ∀ᶠ (m : ℕ) in Filter.atTop, ∀ (n : ℕ), ↑n ≤ ↑m * DetectionPrecedesProfit.profitScale θ c m → |DetectionPrecedesProfit.mean (DetectionPrecedesProfit.hiddenProb θ m n) (DetectionPrecedesProfit.tradeCount θ c) - DetectionPrecedesProfit.limitConst θ c * DetectionPrecedesProfit.load θ c m n| < ε) ∧ (∀ (ε : ℝ), 0 < ε → ∀ᶠ (m : ℕ) in Filter.atTop, ∀ (n : ℕ), ↑n ≤ ↑m * DetectionPrecedesProfit.profitScale θ c m → |DetectionPrecedesProfit.optValue θ c m n - (DetectionPrecedesProfit.edge θ (DetectionPrecedesProfit.threshold θ c) - c) * DetectionPrecedesProfit.limitConst θ c * DetectionPrecedesProfit.load θ c m n| < ε) ∧ ∀ (n : ℕ → ℕ), (∀ᶠ (m : ℕ) in Filter.atTop, ↑(n m) ≤ ↑m * DetectionPrecedesProfit.profitScale θ c m) → Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.load θ c m (n m)) Filter.atTop Filter.atTop → ∀ (ε : ℝ), 0 < ε → Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.prob (DetectionPrecedesProfit.hiddenProb θ m (n m)) {x : DetectionPrecedesProfit.Record m (n m) | ε ≤ |DetectionPrecedesProfit.tradeCount θ c x / DetectionPrecedesProfit.load θ c m (n m) - DetectionPrecedesProfit.limitConst θ c|}) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.prob (DetectionPrecedesProfit.hiddenProb θ m (n m)) {x : DetectionPrecedesProfit.Record m (n m) | ε ≤ |DetectionPrecedesProfit.netProfit c (DetectionPrecedesProfit.bestRule θ c) x / DetectionPrecedesProfit.load θ c m (n m) - (DetectionPrecedesProfit.edge θ (DetectionPrecedesProfit.threshold θ c) - c) * DetectionPrecedesProfit.limitConst θ c|}) Filter.atTop (nhds 0)",
+      "statement_sha256": "f61923684a7039fd01412d95f62d0a8060c2603c23a887d712a873c325c87eb4",
+      "statement_typed": "∀ (θ c : ℝ), 0 < θ → θ < 1 → 0 ≤ c → c < θ → (∀ (ε : ℝ), 0 < ε → ∀ᶠ (m : ℕ) in Filter.atTop, ∀ (n : ℕ), (↑n : ℝ) ≤ (↑m : ℝ) * DetectionPrecedesProfit.profitScale θ c m → |DetectionPrecedesProfit.mean (DetectionPrecedesProfit.hiddenProb θ m n) (DetectionPrecedesProfit.tradeCount θ c) - DetectionPrecedesProfit.limitConst θ c * DetectionPrecedesProfit.load θ c m n| < ε) ∧ (∀ (ε : ℝ), 0 < ε → ∀ᶠ (m : ℕ) in Filter.atTop, ∀ (n : ℕ), (↑n : ℝ) ≤ (↑m : ℝ) * DetectionPrecedesProfit.profitScale θ c m → |DetectionPrecedesProfit.optValue θ c m n - (DetectionPrecedesProfit.edge θ (DetectionPrecedesProfit.threshold θ c) - c) * DetectionPrecedesProfit.limitConst θ c * DetectionPrecedesProfit.load θ c m n| < ε) ∧ ∀ (n : ℕ → ℕ), (∀ᶠ (m : ℕ) in Filter.atTop, (↑(n m) : ℝ) ≤ (↑m : ℝ) * DetectionPrecedesProfit.profitScale θ c m) → Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.load θ c m (n m)) Filter.atTop Filter.atTop → ∀ (ε : ℝ), 0 < ε → Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.prob (DetectionPrecedesProfit.hiddenProb θ m (n m)) {x : DetectionPrecedesProfit.Record m (n m) | ε ≤ |DetectionPrecedesProfit.tradeCount θ c x / DetectionPrecedesProfit.load θ c m (n m) - DetectionPrecedesProfit.limitConst θ c|}) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (m : ℕ) => DetectionPrecedesProfit.prob (DetectionPrecedesProfit.hiddenProb θ m (n m)) {x : DetectionPrecedesProfit.Record m (n m) | ε ≤ |DetectionPrecedesProfit.netProfit c (DetectionPrecedesProfit.bestRule θ c) x / DetectionPrecedesProfit.load θ c m (n m) - (DetectionPrecedesProfit.edge θ (DetectionPrecedesProfit.threshold θ c) - c) * DetectionPrecedesProfit.limitConst θ c|}) Filter.atTop (nhds 0)"
+    }
+  ]
+}
